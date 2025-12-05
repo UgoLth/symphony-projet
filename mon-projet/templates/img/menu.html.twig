@@ -1,0 +1,18 @@
+<ul class="list-group">
+    {% for file in images %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                <a href="{{ path('app_image_affiche', { filename: file }) }}?inline=1" target="_blank">
+                    {{ file }}
+                </a>
+            </div>
+            <div>
+                <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_image_affiche', { filename: file }) }}">
+                    Télécharger
+                </a>
+            </div>
+        </li>
+    {% else %}
+        <li class="list-group-item">Aucune image trouvée.</li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+    <h1>{{ title }}</h1>
+    <p class="text-muted">{{ subtitle }}</p>
+
+    <ul class="list-group col-6">
+        {% for user in users %}
+            <li class="list-group-item">
+                {{ user.email }}
+            </li>
+        {% else %}
+            <li class="list-group-item">Aucun utilisateur enregistre.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

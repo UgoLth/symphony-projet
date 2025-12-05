@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+    <h1>Connexion</h1>
+
+    {% if errors is not empty %}
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                {% for message in errors %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="post" action="{{ path('app_login') }}" class="col-6" novalidate>
+        <div class="mb-3">
+            <label class="form-label" for="email">Email</label>
+            <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                value="{{ data.email }}"
+                required
+            >
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="password">Mot de passe</label>
+            <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn btn-primary">Se connecter</button>
+    </form>
+{% endblock %}
